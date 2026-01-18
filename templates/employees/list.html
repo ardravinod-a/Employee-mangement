@@ -1,0 +1,129 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1a73e8;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .top-actions {
+            margin-bottom: 20px;
+        }
+
+        .top-actions a {
+            margin-right: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .actions a {
+            margin-right: 8px;
+        }
+
+        .delete {
+            color: #d93025;
+        }
+
+        .delete:hover {
+            text-decoration: underline;
+        }
+
+        .footer-link {
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Active Employees</h2>
+
+<div class="top-actions">
+    <a href="{% url 'add_employee' %}">➕ Add New Employee</a>
+    <a href="{% url 'inactive_employee_list' %}">🗑 View Deleted Employees</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+<tr>
+    <!-- Make ID clickable -->
+    <td>
+        <a href="{% url 'employee_detail_page' emp.id %}" class="emp-id">{{ emp.id }}</a>
+    </td>
+
+    <!-- Name as plain text -->
+    <td>{{ emp.name }}</td>
+
+    <td>{{ emp.email }}</td>
+    <td>{{ emp.department }}</td>
+    <td>{{ emp.salary }}</td>
+
+    <td class="actions">
+        <a href="{% url 'edit_employee' emp.id %}">Edit</a>
+        <a href="{% url 'delete_employee' emp.id %}" class="delete">Delete</a>
+    </td>
+</tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="6">No active employees found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
